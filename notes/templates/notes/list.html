@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My notes</h1>
+<form method="get" action="/search/">
+  <label for="q">Search notes</label>
+  <input id="q" name="q" value="{{ q }}">
+  <button type="submit">Search</button>
+</form>
+<p><a href="/notes/new/">New note</a></p>
+<ul>
+{% for note in notes %}
+  <li><a href="/notes/{{ note.pk }}/">{{ note.title }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

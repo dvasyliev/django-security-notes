@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Django
+db.sqlite3
+
+# Notes app
+backups/*
+!backups/.gitkeep
+PWNED
+
+# Tests
+test-results/

@@ -1,0 +1,65 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$EXhecHNGJl19vZWqUUxrgV$DkQ/5ZS5suUvsjD8PmN4sL6immQ3nYZiULeTVV2saCE=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "alice",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-12-01T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$4PWJK0iirFVHSDBPZOx0IK$iRh1WmUHXIXZClhcjC8HY4kHTXTq2tx8KEfd3BycScU=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "bob",
+      "first_name": "",
+      "last_name": "",
+      "email": "",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "notes.note",
+    "pk": 1,
+    "fields": {
+      "owner": 1,
+      "title": "Shopping list",
+      "body": "Milk, bread, apples"
+    }
+  },
+  {
+    "model": "notes.note",
+    "pk": 2,
+    "fields": {
+      "owner": 2,
+      "title": "Trip plan",
+      "body": "Book the train to Lviv for Friday"
+    }
+  },
+  {
+    "model": "notes.note",
+    "pk": 3,
+    "fields": {
+      "owner": 2,
+      "title": "Bank PIN reminder",
+      "body": "My bank PIN is 4921, do not tell anyone"
+    }
+  }
+]

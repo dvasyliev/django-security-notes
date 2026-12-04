@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ note.title }}</h1>
+<div>{{ note.body|safe }}</div>
+<p><a href="/notes/{{ note.pk }}/delete/">Delete</a></p>
+{% endblock %}

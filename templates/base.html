@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><title>Notes</title></head>
+<body>
+{% if user.is_authenticated %}
+<nav>
+  <a href="/">My notes</a>
+  <span>{{ user.username }}</span>
+  <form method="post" action="/accounts/logout/" style="display:inline">{% csrf_token %}<button type="submit">Log out</button></form>
+</nav>
+{% endif %}
+{% block content %}{% endblock %}
+</body>
+</html>

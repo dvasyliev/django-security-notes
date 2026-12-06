@@ -1,7 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .models import Note
@@ -41,7 +40,6 @@ def note_create(request):
     return render(request, "notes/form.html")
 
 
-@csrf_exempt
 @login_required
 def note_delete(request, pk):
     note = get_object_or_404(Note, pk=pk)

@@ -19,9 +19,7 @@ def note_list(request):
 @login_required
 def search(request):
     q = request.GET.get("q", "")
-    notes = Note.objects.raw(
-        f"SELECT * FROM notes_note WHERE owner_id = {request.user.id} AND title LIKE '%{q}%'"
-    )
+    notes = Note.objects.filter(owner=request.user, title__icontains=q)
     return render(request, "notes/list.html", {"notes": notes, "q": q})
 
 

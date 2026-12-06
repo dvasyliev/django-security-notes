@@ -1,18 +1,21 @@
-import pickle
-import subprocess
+import ast
+import json
+import shutil
+from pathlib import Path
 
 from django.conf import settings
 
 
 def parse_filter(text):
     # "{'title': 'shopping'}" -> {'title': 'shopping'}
-    return eval(text)
+    return ast.literal_eval(text)
 
 
 def load_notes_file(uploaded_file):
     # a list of {"title": ..., "body": ...}
-    return pickle.loads(uploaded_file.read())
+    return json.loads(uploaded_file.read())
 
 
 def backup_db(name):
-    subprocess.run(f"cp db.sqlite3 backups/{name}", shell=True, cwd=settings.BASE_DIR)
+    target = settings.BASE_DIR / "backups" / Path(name).name
+    shutil.copy(settings.BASE_DIR / "db.sqlite3", target)

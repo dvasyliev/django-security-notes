@@ -89,7 +89,13 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
-AUTH_PASSWORD_VALIDATORS = []
+PASSWORD_VALIDATION = 'django.contrib.auth.password_validation.'
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': PASSWORD_VALIDATION + 'UserAttributeSimilarityValidator'},
+    {'NAME': PASSWORD_VALIDATION + 'MinimumLengthValidator'},
+    {'NAME': PASSWORD_VALIDATION + 'CommonPasswordValidator'},
+    {'NAME': PASSWORD_VALIDATION + 'NumericPasswordValidator'},
+]
 
 
 # Internationalization

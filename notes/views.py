@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.models import User
+from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -69,10 +69,8 @@ def backup(request):
 
 
 def signup(request):
-    if request.method == "POST":
-        User.objects.create(
-            username=request.POST["username"],
-            password=request.POST["password"],
-        )
+    form = UserCreationForm(request.POST or None)
+    if form.is_valid():
+        form.save()
         return redirect("login")
-    return render(request, "registration/signup.html")
+    return render(request, "registration/signup.html", {"form": form})

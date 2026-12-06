@@ -24,7 +24,7 @@ def search(request):
 
 @login_required
 def note_detail(request, pk):
-    note = get_object_or_404(Note, pk=pk)
+    note = get_object_or_404(Note, pk=pk, owner=request.user)
     return render(request, "notes/detail.html", {"note": note})
 
 
@@ -42,7 +42,7 @@ def note_create(request):
 
 @login_required
 def note_delete(request, pk):
-    note = get_object_or_404(Note, pk=pk)
+    note = get_object_or_404(Note, pk=pk, owner=request.user)
     if request.method == "POST":
         note.delete()
         return redirect("note_list")

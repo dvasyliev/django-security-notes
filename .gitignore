@@ -6,6 +6,11 @@ __pycache__/
 # Django
 db.sqlite3
 
+# Secrets
+.env
+.env.*
+!.env.example
+
 # Notes app
 backups/*
 !backups/.gitkeep
